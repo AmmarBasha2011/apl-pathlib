@@ -18,6 +18,8 @@ PATHLIB_FUNCS = {
     "مسار_محتويات": "pathlib.Path.iterdir",
     "أنشئ_مجلد_مسار": "pathlib.Path.mkdir",
     "مسار_احذف": "pathlib.Path.unlink",
+    "المسار_المنزل": "pathlib.Path.home",
+    "مسار_ادمج": "pathlib.Path.joinpath",
 }
 
 PATHLIB_PATTERN = r"(?<![\w.\u0600-\u06FF])(" + "|".join(sorted(PATHLIB_FUNCS.keys(), key=len, reverse=True)) + r")\s*\("
