@@ -43,7 +43,7 @@ PATHLIB_METHODS = {
     "إحصاء_له": "stat",
 }
 
-PATHLIB_METHOD_PATTERN = r"(?<=\.)(" + "|".join(sorted(PATHLIB_METHODS.keys(), key=len, reverse=True)) + r")\s*\("
+PATHLIB_METHOD_PATTERN = r"\.(" + "|".join(sorted(PATHLIB_METHODS.keys(), key=len, reverse=True)) + r")\s*\("
 
 PATHLIB_PROPS = {
     "مسار_اسم": "name",
@@ -55,7 +55,7 @@ PATHLIB_PROPS = {
     "مسار_أجزاء": "parts",
 }
 
-PATHLIB_PROP_PATTERN = r"(?<=\.)(" + "|".join(sorted(PATHLIB_PROPS.keys(), key=len, reverse=True)) + r")(?!\w)"
+PATHLIB_PROP_PATTERN = r"\.(" + "|".join(sorted(PATHLIB_PROPS.keys(), key=len, reverse=True)) + r")(?=\b)"
 
 # Help text for CLI
 PATHLIB_HELP = [
