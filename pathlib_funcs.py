@@ -41,14 +41,9 @@ PATHLIB_METHODS = {
     "أعد_تسمية_له": "rename",
     "استبدل_له": "replace",
     "إحصاء_له": "stat",
-    "اسم_له": "name",
-    "امتداد_له": "suffix",
-    "بدون_امتداد_له": "stem",
-    "أبوين_له": "parent",
-    "أجزاء_له": "parts",
 }
 
-PATHLIB_METHOD_PATTERN = r"\.(" + "|".join(sorted(PATHLIB_METHODS.keys(), key=len, reverse=True)) + r")\s*\("
+PATHLIB_METHOD_PATTERN = r"(?<=\.)(" + "|".join(sorted(PATHLIB_METHODS.keys(), key=len, reverse=True)) + r")\s*\("
 
 PATHLIB_PROPS = {
     "مسار_اسم": "name",
@@ -60,7 +55,7 @@ PATHLIB_PROPS = {
     "مسار_أجزاء": "parts",
 }
 
-PATHLIB_PROP_PATTERN = r"\.(" + "|".join(sorted(PATHLIB_PROPS.keys(), key=len, reverse=True)) + r")(?=\b)"
+PATHLIB_PROP_PATTERN = r"(?<=\.)(" + "|".join(sorted(PATHLIB_PROPS.keys(), key=len, reverse=True)) + r")(?!\w)"
 
 # Help text for CLI
 PATHLIB_HELP = [
@@ -73,6 +68,10 @@ PATHLIB_HELP = [
     "مسار_اقرأ(مسار)                - قراءة نص الملف",
     "مسار_اكتب(مسار, 'محتوى')       - كتابة نص",
     "مسار_ابحث(مسار, '*.py')        - بحث بنمط",
+    "مسار_محتويات(مسار)             - محتويات المجلد",
+    "أنشئ_مجلد_مسار(مسار, آباء=..)  - إنشاء مجلد",
+    "مسار_احذف(مسار)                - حذف ملف",
+    "# دوال على الكائن: كائن.موجود_له() / اقرأ_له() / اكتب_له(..) / ابحث_له(..) / لمس_له() ...",
     "# خصائص: كائن.مسار_اسم، كائن.مسار_امتداد، كائن.مسار_بدون_امتداد، كائن.مسار_أبوين",
 ]
 
